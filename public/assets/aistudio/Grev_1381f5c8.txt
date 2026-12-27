@@ -1,0 +1,238 @@
+A modern successor to GnuCash: architecture and full stack
+Context
+
+You attached the GnuCash 5.17 source and asked how I would architect a more modern app, including the full stack. I read the archive in place (nothing was extracted or changed), and you answered four scope questions:
+
+Question	Your answer
+What it covers	Everyday money, investments and small-business books: all of GnuCash's territory
+Where it runs	Local-first desktop: the books are a file on your machine and work offline
+Who it is for	Commercial open source
+Newer capability you would use	Receipts and documents
+
+You did not pick bank feeds, AI assistance, scripting and plugins, or a phone app, so none is built in the first releases. Each has a reserved place (see "Left out on purpose").
+
+Approving this plan starts milestone 0 only: toolchain, repository skeleton, the engine's first tests and an app window that opens a book. The rest is here so the whole architecture can be judged at once.
+
+The short version
+
+A Rust accounting engine that keeps each book in a SQLite database, with a React and TypeScript interface in a Tauri desktop shell, styled with Nordic Light.
+
+Three ideas carry most of the design:
+
+The book is a database you query, not a file you load. Screens ask for what they show; each change is committed as it is made.
+Every change is a recorded, reversible change set. That gives undo, history and an audit trail now, and safe sync between devices later without a redesign.
+Reports, templates and locale rules are data, not programs. The long tail of contributions (a country's chart of accounts, a bank's CSV layout, an invoice template) needs no programming language.
+What the source told me
+
+The archive holds about 2,400 files: roughly 620k lines of code (188k C, 185k C++, 65k Scheme, 51k GTK interface XML; roughly 59k of that is tests and 60k bundled third-party code) plus 2 million lines of translations.
+
+What GnuCash 5.17 does	Where I saw it	What I would do instead
+Loads the whole book into memory at open; the XML format saves by rewriting the whole file; a lock file keeps it to one user	libgnucash/backend/sql/gnc-sql-backend.cpp (load runs load_all for every object type); libgnucash/backend/xml/gnc-xml-backend.cpp (write_to_file, .LCK)	Leave data in the database, query what the screen needs, commit each change
+Four languages joined by generated glue	C, C++, Guile Scheme, and Perl for price quotes (libgnucash/quotes/); 407 touch points with the Scheme interpreter across 33 C and C++ files	Two languages, with the types they share generated automatically
+The interface is about 240k lines of GTK 3, including a hand-built ledger grid	gnucash/register/ (40k lines on a GtkLayout canvas); 49k lines of interface XML in gnucash/gtkbuilder/ and gnucash/ui/	A web-rendered interface on your design system, with a grid that draws only the rows on screen
+Reports are programs that print HTML into an embedded browser	gnucash/report/ (40k lines of Scheme); gnucash/html/gnc-html-webkit2.cpp	Reports defined as data over a documented database, interactive on screen
+No undo, and no history of who changed what	"Undo" appears in no menu, dialog or window source; a transaction keeps one rollback copy while being edited (TransactionP.hpp); the crash log calls itself "Plan B" (TransLog.h)	Change sets
+A free-form key–value side channel carries real accounting data	The "slots" API is referenced 498 times in 31 files; budget amounts live in key paths (gnc-budget.cpp); format changes are tracked by feature flags (gnc-features.cpp)	Real tables, with numbered migrations between versions
+Runs on one thread	A search for thread creation finds one call in the non-test source; 44 files pause screen refresh by hand	Engine off the interface thread; imports and reports as background jobs that can be cancelled
+A long chain of native libraries	GTK 3, WebKitGTK, Guile, Boost, libdbi, libxml2, AqBanking, LibOFX, SWIG and Perl in the root CMakeLists.txt	Self-contained binaries; the only system piece is the operating system's web view
+
+Worth keeping. The split model, where each split carries a value in the transaction's currency and a quantity in the account's commodity (SplitP.hpp). Exact arithmetic (gnc-numeric.h). Staged import matching with confidence levels (gnucash/import-export/generic-import-design.txt). Lots for cost basis. And the community's work: 61 translations and account templates for 40 locales.
+
+The stack
+Layer	Choice	Why this one
+Engine	Rust (stable)	A ledger must not lose or corrupt figures. The compiler rules out whole classes of mistakes, and it builds to one self-contained binary per platform
+Book storage	SQLite, bundled, through rusqlite; optional SQLCipher encryption	One transactional database per book, full-text search built in, readable by any SQLite tool
+Desktop shell	Tauri 2 (still the current major; 2.11 in the release list I checked)	The engine runs inside the app with no separate server; much smaller installers and memory use than Electron
+Interface	React, TypeScript in strict mode, Vite	Nordic Light is plain CSS, so it needs a web renderer; also the largest pool of contributors
+Components	React Aria Components, styled only with Nordic Light tokens and classes. Plain CSS, no Tailwind	Unstyled but fully keyboard and screen-reader ready, including number and date fields that understand locale formats
+Screen data	TanStack Query, Router, Table and Virtual	Cached queries refreshed by engine events; filters live in the address, so any view can be saved and restored
+Shared types	specta, generating TypeScript from the Rust command and query types	The interface cannot call the engine with the wrong shape. This replaces SWIG
+Charts	Small in-house SVG components on d3-scale and d3-shape, coloured only from the chart tokens	Few chart types are needed, and this gives full control to follow the design system's chart rules
+Printed output	Typst, embedded	Invoices, statements and reports as typeset PDFs from editable templates, identical on every platform
+Document reading	PDFium for PDF text and page images; the operating system's text recognition (OCR) on Windows and macOS, Tesseract on Linux	Local only, nothing sent to a cloud service
+Search	SQLite full-text search (FTS5)	Already in the database
+Translations	Lingui with PO catalogues; browser Intl for numbers and dates	PO files are what GnuCash's translators already work in
+Command line	clap, calling the same engine	Automation, and the way I test the engine without the interface
+Tests	cargo-nextest, proptest, insta, criterion; Vitest, Testing Library, Playwright, axe	See "Verification"
+Build and release	Cargo and pnpm workspaces, just, GitHub Actions on Windows, macOS and Linux; Tauri bundler and signed updater	Installers for all three systems from the first commit
+
+Deliberately not in the stack: an object-relational mapper (SQL is part of the product here); a server database (nothing local-first needs one); an off-the-shelf sync or CRDT engine (accounting needs a whole transaction to win or lose together, so that decision waits for the sync milestone); a scripting runtime; Tailwind or any component kit with its own look.
+
+Shape of the system
+Layer	Crate or folder	Responsibility
+Interface	apps/desktop/ui	Screens, grid, forms. Holds no accounting rules and never touches the database
+Shell	apps/desktop/src-tauri	Windows, menus, file dialogs, updater. Passes calls through
+Command line	crates/books-cli	The same calls from a terminal
+Application service	crates/books-app	The one entry point: run a command, answer a query, publish events, run background jobs
+Feature modules	books-import, books-docs, books-report, books-invest, books-business	One concern each
+Store	crates/books-store	Schema, migrations, change sets, derived balances, search
+Domain	crates/books-domain	Pure rules: money, accounts, transactions, lots, recurrence, tax arithmetic. No files, no database, no clock
+
+(books- is a placeholder prefix until the product has a name.)
+
+How one edit travels:
+
+The grid sends EditTransaction through a typed client.
+The application service checks it against the domain rules.
+The store writes the rows and the change set in one database transaction, updates balance checkpoints, re-checks that the transaction balances, and commits.
+The service announces which accounts and transactions changed.
+Open screens re-run only the queries that depend on them. The edit appears, and Undo has one more step.
+
+The typed client works over two transports: Tauri's in-process bridge in the shipped app, and a loopback HTTP adapter used only for development and tests. The second lets the interface run in an ordinary browser, lets Playwright test it in several browser engines, and lets me check screens in the Browser pane.
+
+The book on disk
+
+A book is a folder:
+
+book.db: the SQLite database, with strict typed tables and foreign keys enforced
+documents/: original files, named by a hash of their content
+cache/: thumbnails and recognised text, rebuildable at any time
+backups/: automatic snapshots, daily and before every migration
+
+The working copy lives on local disk. The app warns when a book is opened from a cloud-synced folder such as OneDrive, because file-sync tools can corrupt a database that is mid-write. Snapshots are static files and can safely be sent to any folder. Optional passphrase protection encrypts the database and documents, with the key held in the operating system's keychain.
+
+Money and dates
+
+Amounts are whole numbers of the commodity's smallest unit (cents, a millionth of a share): exact, and the database can sum them directly.
+Each split keeps GnuCash's two figures, value and quantity. Values in a transaction sum to zero; the engine enforces it and the store re-checks at commit.
+Prices and exchange rates are exact fractions. Every rounding names its rule.
+Posting dates are calendar dates, not timestamps (GnuCash stores time64 date_posted), which removes a whole class of time-zone bugs.
+Balances come from monthly checkpoints per account, kept up to date in the same transaction as each change and verifiable by a doctor command.
+
+First-class records GnuCash lacks: payees and tags (it has a free-text description), reconciliations as records with their statement attached, documents, and the change history.
+
+Change sets: undo, history, audit, and later sync
+
+A change set is one user action recorded as a unit: which rows changed, their values before and after, who did it, on which device, when, and under which command ("Edit transaction", "Import statement", "Reconcile"). Database triggers generated from the schema write it in the same transaction as the change, so no code path can alter the book without leaving one.
+
+Undo and redo of anything, including a 400-line import, as one step. Undo applies the inverse as a new change set; history is never rewritten.
+History for any transaction, account or invoice: what changed, when, by whom.
+Audit. Change sets are chained by hash, so tampering is detectable. A book can be set to strict mode: posted entries in a locked period cannot be edited, and corrections are reversals. Bookkeeping rules such as Germany's GoBD expect this of posted entries (full compliance is a longer checklist).
+Sync later. Ids are time-ordered UUIDs created on the device, each change set carries a clock that stays ordered across devices, deletions leave markers, and a transaction and its splits always win or lose together, so a merge cannot produce an unbalanced entry.
+Interface
+Nordic Light is the default theme. tokens.css and base.css are copied from C:\Users\Ian\.claude\skills\nordic-light\ into apps/desktop/ui/src/styles/, Hanken Grotesk is bundled, and app code contains no hex values.
+One grammar for every screen: ink bar, sidebar, page head; figures first as tiles; one control strip for search, filters, period and actions; then the table. Negative figures in red with brackets; every status as an icon and a word.
+Screens: Overview, Accounts, Register, Inbox, Reconcile, Schedules, Budgets, Reports, Explorer, Investments, Customers and suppliers, Documents, Settings.
+The register is the one purpose-built component. It draws only the rows on screen, fetches rows in windows, and takes running balances from the database. Editing is in place, splits open under their transaction, payee and account autocomplete, and amount cells accept arithmetic.
+Keyboard first. Everything is reachable without a mouse, there is a command palette, and GnuCash's habits carry over (+ and − to step a date, T for today, autocompletion from the last matching transaction).
+One filter language (account:groceries amount>50 tag:tax) used by the register, reports, rules and document search.
+Ready for translation from the first screen: strings in catalogues, numbers and dates through Intl, and CSS logical properties so right-to-left languages work.
+
+Trade-off, stated plainly. At the 16px base, the register shows fewer rows than GnuCash's. I would keep 16px as the default and recover space through layout (a narrow status column, payee and memo on one line, a collapsible sidebar). A denser setting for other users is possible, but it would need you to waive the 16px rule for that setting. Nothing would go below 13px.
+
+Documents
+Capture: drag in, paste, pick a file, or watch a folder such as a scanner's output.
+Store: the original is kept unchanged under its content hash, so duplicates are caught and tampering is detectable. The hash is recorded in the change history.
+Read: PDF text comes from PDFium; images and scans go through text recognition. E-invoices that carry structured data (Factur-X, ZUGFeRD, XRechnung) are read exactly instead of guessed.
+Suggest: date, total, tax, supplier and invoice number are picked out by locale-aware rules, then matched to existing transactions by amount, date window and payee. Where nothing matches, a draft transaction or bill is offered.
+Review: a documents inbox shows the page beside the proposed entry. Nothing posts without confirmation.
+Link: a document can link to transactions, invoices, bills, payees and reconciliations (the statement PDF sits with its reconciliation).
+Find: full-text search over recognised text, with the same filter language as the register.
+Keep: a retention rule per document type; originals are never edited, only superseded.
+
+Document reading runs in a separate helper process, so a malformed file cannot crash the app or touch the book.
+
+Reports
+Statement engine. Balance sheet, income statement, trial balance, cash flow and budget against actual are all "account tree by period" tables. Each is a small data file (which accounts, which sign convention, which periods), so a national layout is a data contribution. Every figure drills down to its register rows.
+Explorer. A pivot table over one flat, documented view of the ledger: choose rows, columns, measures and filters, then save it as a named report. This is the Sigma-style part of the product.
+Specialist reports written in the engine: aged receivables and payables, lots and gains, portfolio performance, tax summaries, reconciliation.
+Output: on screen, CSV, XLSX, and PDF through Typst templates.
+The read-only views are a public contract. Any tool that opens SQLite can analyse a book.
+Import and migration
+GnuCash importer first (XML, compressed XML and SQLite): accounts, commodities, prices, transactions, lots, schedules, budgets and business records, with a report of anything it could not map. It doubles as the test oracle.
+Statement files: OFX and QFX, CSV with saved per-bank column profiles and a preview, QIF, CAMT.053 and MT940.
+One inbox. Every imported line waits as a proposal with a confidence. Duplicates are caught by bank id, then by amount, date and payee. Categories come from explicit rules first, then locally learned suggestions.
+Export to CSV and plain-text ledger formats, so leaving is as easy as arriving.
+Investments and business
+
+Investments. Guided entry for buy, sell, dividend, reinvestment, split, merger and spin-off, each producing an ordinary balanced transaction. Lots and gains are computed from trade history by a chosen method and can be rebuilt at any time (GnuCash stores gains as flagged, cross-linked splits). Prices sit in a history table fed by sources behind one interface: central-bank reference rates, manual and CSV entry, and a keyed quote service chosen at that milestone.
+
+Business. Customers, suppliers, invoices, bills, credit notes, and payments allocated explicitly to open items. Posting an invoice generates and links its ledger transaction. Tax codes carry dated rates; numbering is gapless per series; national tax codes arrive as locale packs. Invoice PDFs come from Typst templates, and the invoice record holds enough structure for EU e-invoice output later.
+
+Open source and the commercial side
+Clean reimplementation. GnuCash is licensed under the GPL (version 2 or 3). I would read its source as a specification of formats and behaviour and copy nothing, which keeps the licence choice yours.
+GnuCash's data assets (account templates for 40 locales, its glossary of accounting terms) are GPL too. They can ship only as a separately licensed optional pack, never inside code you may want to license commercially.
+My licence recommendation: AGPL-3.0 with a contributor agreement. Copyleft discourages closed forks and hosted clones; the agreement keeps commercial licensing open to you. This is your call and worth a lawyer's hour before the first public commit.
+What stays free: everything needed to keep books locally, forever.
+Where paid offerings can attach later without touching the engine: a hosted sync and backup relay with roles for owner, bookkeeper and accountant; bank-feed brokerage; hosted invoice delivery and payment links; support. Their code lives under ee/.
+Left out on purpose
+Capability	Where it would attach	Already in place for it
+Sync between devices	Transports that carry change sets: a shared folder of append-only files, or a hosted relay	Stable ids, ordered clocks, deletion markers, whole-transaction merges
+Bank feeds	A connector that delivers statement lines into the import inbox	Inbox, duplicate detection and rules
+AI assistance	The command and query interface becomes the tool surface; proposals arrive as draft change sets	Every write is reviewable and reversible
+Scripting and plugins	The command line and the documented views first; a sandboxed plugin runtime later	One entry point for every command; locale packs
+Phone app	Tauri's mobile targets with the same engine and interface	Needs sync first
+Risks
+Linux web view. Tauri uses WebKitGTK on Linux, the weakest of the three engines, and GnuCash's audience leans Linux. Milestone 1 includes a gate: the register must hold 60 frames a second with 100,000 rows on all three. If it fails, Electron replaces the shell; the engine and interface do not change, because they meet only at the typed client.
+Rust is new on this machine, and perhaps to you. I still recommend it for a ledger people trust with their books. The fallback is a TypeScript engine with the same layering: quicker to start, weaker on correctness guarantees and packaging. It is the one choice here that is expensive to reverse, so say so now if you would prefer it.
+Scope. GnuCash is about 500k lines of its own code, written over more than 25 years. Matching all of it is not the goal of a first release; each milestone below is usable alone.
+Text recognition quality varies by engine. It sits behind one interface and is settled by a measured trial on real receipts in milestone 3.
+Repository layout
+crates/
+  books-domain/     pure rules and types
+  books-store/      schema, migrations, change sets, queries
+  books-app/        commands, queries, events, jobs
+  books-import/     GnuCash, OFX, CSV, QIF, CAMT readers; matching; rules
+  books-docs/       document store, reading, matching
+  books-report/     statement engine, explorer, exports, Typst
+  books-invest/     securities, lots, gains, prices
+  books-business/   parties, invoices, bills, tax, allocations
+  books-cli/        command line
+apps/desktop/
+  src-tauri/        shell
+  ui/               React interface; src/styles/ holds Nordic Light
+packs/              locale data: account templates, tax codes, bank CSV profiles,
+                    statement definitions, document templates
+ee/                 commercially licensed additions (empty at first)
+docs/               decisions and the schema reference
+
+GnuCash files to read as specification, not to copy
+
+For	Read
+File formats	libgnucash/backend/xml/gnc-*-xml-v2.cpp, io-gncxml-v2.cpp; libgnucash/backend/sql/gnc-*-sql.cpp
+The catalogue of data repairs to turn into invariants	libgnucash/engine/Scrub.cpp, Scrub2.cpp, Scrub3.cpp
+Lots and gains	libgnucash/engine/cap-gains.cpp, policy.cpp, gnc-lot.cpp
+Schedules	libgnucash/engine/SchedXaction.cpp, libgnucash/app-utils/gnc-sx-instance-model.c
+Import matching	gnucash/import-export/import-backend.cpp
+Amount arithmetic and loan maths	libgnucash/app-utils/gnc-exp-parser.c, calculation/fin.c
+Report checklist	the 39 files in gnucash/report/reports/standard/
+Importer test books	libgnucash/backend/xml/test/test-files/, doc/examples/ (kept outside the repository; they are GPL)
+Build order
+Milestone	What works when it is done	Size
+0 Foundations	Create a book from the command line, post and undo transactions; open it in the app and see the account tree with balances	Small
+1 A ledger you can live in	Import a GnuCash book and work in the register: edit in place, splits, autocomplete, search, filters, undo, history	Large
+2 Everyday money	Statement imports, inbox, rules, reconciliation, schedules, budgets	Large
+3 Documents	Attach, read, match, review and search receipts, statements and invoices	Medium
+4 Reports	Statement engine, explorer, charts, PDF, CSV and XLSX	Large
+5 Investments	Trades, lots, gains, prices, portfolio views	Large
+6 Business	Parties, invoices, bills, tax, payments, ageing, invoice PDFs	Very large
+7 Public release	Translation workflow, signed installers and updates, documentation; then sync	Medium
+
+The order after milestone 1 is adjustable. If the commercial case leans on small businesses, 6 can move ahead of 5.
+
+Milestone 0, step by step (the only work approval starts)
+
+You choose the project folder. I recommend one outside OneDrive: Rust and Node build folders hold tens of thousands of small files that fight with file sync.
+Install what is missing (I will ask before installing anything): the Rust toolchain, Visual Studio Build Tools with the C++ workload, and pnpm. Already present: Node 26.12, npm 11.20, git 2.54, the WebView2 runtime.
+Scaffold the Cargo and pnpm workspaces, the Tauri shell, and the React interface with Nordic Light and Hanken Grotesk.
+books-domain: money, commodity, account and transaction types with their invariants.
+books-store: schema version 1 (commodities, accounts, transactions, splits, change sets), migrations, change capture, undo.
+books-app and books-cli: new, post, undo, balance.
+A first screen: open a book, show the account tree with balances.
+justfile and a CI workflow file, which runs once you push the repository to GitHub.
+Verification
+Engine: cargo nextest run. Property tests assert that every stored transaction balances; that balances equal the sum of their splits; that undo followed by redo returns an identical database; and that replaying the change sets onto an empty book rebuilds the same state, which is the proof that sync will be possible.
+Against GnuCash: import its sample books and your own, then compare every account balance to the cent with GnuCash's own output.
+Interface: Vitest and Testing Library for components; Playwright in Chromium and WebKit against the loopback adapter; axe accessibility checks; and I look at each screen in the Browser pane.
+Speed targets, measured on a generated book of 100,000 transactions: open in under 1 second; register scroll at 60 frames a second; keystroke to screen under 50 ms; any standard report under 300 ms; 10,000 imported lines in under 3 seconds.
+Milestone 0 is done when: the tests pass, the command line creates a book and round-trips post, undo and balance, and pnpm tauri dev opens a window showing the account tree.
+Your calls
+
+None of these changes the architecture.
+
+Project folder (needed at the first step).
+Product name (books is a placeholder).
+Licence (my recommendation is above).
+Checked on 16 November 2026
+Tauri is still on major version 2: Tauri releases
+Typst can attach files to a PDF, and its own source documentation gives Factur-X and ZUGFeRD invoices as the use. Conformance still has to be proven with a validator before the app claims it: Typst 0.13 pdf/embed.rs, Typst 0.15 pdf/attach.rs

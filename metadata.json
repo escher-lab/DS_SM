@@ -1,0 +1,8 @@
+{
+  "name": "Icon",
+  "description": "Icon library using Swiss Minimalism design system. ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
