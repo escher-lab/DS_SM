@@ -161,8 +161,8 @@ export const SYSTEM_SECTIONS: SystemSectionMeta[] = [
     id: 'icons',
     label: 'Icons',
     navLabel: 'Icons',
-    summary: 'Complete 44×44 duotone studio: 24 Editorial marks and 43 imk icons.',
-    metric: '67 icons · SVG / TSX / PNG',
+    summary: 'Complete 44×44 duotone studio: 25 Editorial marks and 43 imk icons.',
+    metric: '68 icons · SVG / TSX / PNG',
   },
 ];
 

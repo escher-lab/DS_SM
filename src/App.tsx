@@ -161,13 +161,18 @@ export default function App() {
       {/* Strict 3-Zone Swiss Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[#E5DFD7] bg-[#FAF8F5]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-6 px-5 py-3.5 sm:px-8 lg:gap-8">
-          {/* Zone 1: Single-element wordmark */}
+          {/* Zone 1: Wordmark with subheader */}
           <button
             type="button"
             onClick={() => navigateToSection('overview')}
-            className="min-w-0 truncate whitespace-nowrap font-display text-[15px] sm:text-[16px] font-bold tracking-tight text-[#181615] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+            className="flex min-w-0 shrink-0 flex-col items-start text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
           >
-            Design System (Swiss Minimalism)
+            <span className="whitespace-nowrap font-display text-[16px] font-bold leading-tight tracking-tight text-[#181615]">
+              Swiss Minimalism
+            </span>
+            <span className="whitespace-nowrap text-[11px] font-medium leading-tight tracking-[0.01em] text-[#5E5650]">
+              Design System
+            </span>
           </button>
 
           {/* Zone 2: Main menu breaking out design system elements */}
@@ -309,8 +314,10 @@ export default function App() {
         <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-5 py-7 sm:flex-row sm:items-center sm:px-8">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-[#433D39]">
             <span className="font-display font-bold text-[#181615]">
-              Design System (Swiss Minimalism)
+              Swiss Minimalism
             </span>
+            <span aria-hidden="true">·</span>
+            <span>Design System</span>
             <span aria-hidden="true">·</span>
             <span>Light-only</span>
             <span aria-hidden="true">·</span>

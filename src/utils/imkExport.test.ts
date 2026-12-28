@@ -142,7 +142,7 @@ test('filterImkIcons filters accurately by category and keyword', () => {
   assert.equal(wiki[0].name, 'Link2');
 });
 
-test('buildCombinedSpriteSvg exports all 24 editorial and 43 imk symbols together', () => {
+test('buildCombinedSpriteSvg exports all 25 editorial and 43 imk symbols together', () => {
   const combined = buildCombinedSpriteSvg(ICONS, BLUE, IMK_ICONS, BLUE);
   for (const icon of ICONS) {
     assert.match(combined, new RegExp(`id="icon-${icon.id}"`));
@@ -152,5 +152,5 @@ test('buildCombinedSpriteSvg exports all 24 editorial and 43 imk symbols togethe
   }
   const symbolCount = (combined.match(/<symbol /g) ?? []).length;
   assert.equal(symbolCount, ICONS.length + IMK_ICONS.length);
-  assert.equal(symbolCount, 67);
+  assert.equal(symbolCount, 68);
 });

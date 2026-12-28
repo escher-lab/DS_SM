@@ -259,7 +259,7 @@ export function buildAgentSkillMd(
   return [
     '---',
     'name: swiss-minimalism-design-system',
-    'description: Warm, light-only Swiss Minimalism design system (Design System (Swiss Minimalism) / escher-lab/DS_SM) with tokens, 67 44x44 duotone SVG icons, and Chrome Modern Web Guidance standards. Use when building or restyling web apps to match this system.',
+    `description: Warm, light-only Swiss Minimalism design system (Swiss Minimalism Design System / escher-lab/DS_SM) with tokens, ${totalIcons} 44x44 duotone SVG icons, and Chrome Modern Web Guidance standards. Use when building or restyling web apps to match this system.`,
     '---',
     '',
     '# Design System (Swiss Minimalism)',

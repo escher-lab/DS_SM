@@ -594,6 +594,36 @@ export const ICONS: IconDefinition[] = [
       { tag: 'path', attrs: { d: 'M15.8 35.5 C17 31 19.5 29.5 22 29.5 C24.5 29.5 27 31 28.2 35.5 Z', fill: 'stone', stroke: 'ink', strokeWidth: 1.1 } },
     ],
   },
+  {
+    id: 'swiss-minimalism',
+    name: 'Swiss Minimalism',
+    category: 'Editorial & Emblems',
+    keywords: ['swiss', 'minimalism', 'medical', 'first-aid', 'kit', 'cross', 'emblem', 'brand'],
+    description: 'Hard-shell Swiss medical kit over a warm stone shadow plate with arched carry handle, twin latches, and paper cross inside a blue accent badge.',
+    originNote: 'Brand mark · site icon',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Arched carry handle (centered on foreground case x=20)
+      { tag: 'path', attrs: { d: 'M14 11.5 V8 A2.5 2.5 0 0 1 16.5 5.5 H23.5 A2.5 2.5 0 0 1 26 8 V11.5 Z', fill: 'stone', stroke: 'ink' } },
+      { tag: 'path', attrs: { d: 'M16.75 11.5 V9 A1 1 0 0 1 17.75 8 H22.25 A1 1 0 0 1 23.25 9 V11.5 Z', fill: 'paper', stroke: 'ink', strokeWidth: 1.1 } },
+      // Twin top latches
+      { tag: 'rect', attrs: { x: 8.5, y: 9.5, width: 4, height: 2.5, rx: 0.75, fill: 'stone', stroke: 'ink', strokeWidth: 1.1 } },
+      { tag: 'rect', attrs: { x: 27.5, y: 9.5, width: 4, height: 2.5, rx: 0.75, fill: 'stone', stroke: 'ink', strokeWidth: 1.1 } },
+      // Offset warm stone shadow body
+      { tag: 'rect', attrs: { x: 8.5, y: 14.5, width: 31, height: 24, rx: 3.5, fill: 'stone', stroke: 'ink' } },
+      // Foreground warm paper case body
+      { tag: 'rect', attrs: { x: 4.5, y: 11.5, width: 31, height: 24, rx: 3.5, fill: 'paper', stroke: 'ink' } },
+      // Subtle case lid seam
+      { tag: 'line', attrs: { x1: 4.5, y1: 15.5, x2: 35.5, y2: 15.5, stroke: 'ink', strokeWidth: 1, strokeOpacity: 0.35 } },
+      // Twin vertical case ribs framing the center badge
+      { tag: 'line', attrs: { x1: 10.5, y1: 15.5, x2: 10.5, y2: 35.5, stroke: 'ink', strokeWidth: 0.9, strokeOpacity: 0.2 } },
+      { tag: 'line', attrs: { x1: 29.5, y1: 15.5, x2: 29.5, y2: 35.5, stroke: 'ink', strokeWidth: 0.9, strokeOpacity: 0.2 } },
+      // Center blue accent badge (centered at 20, 25.5)
+      { tag: 'rect', attrs: { x: 13, y: 18.5, width: 14, height: 14, rx: 2.5, fill: 'accent', stroke: 'ink', strokeWidth: 1.2 } },
+      // Paper Swiss cross centered inside the blue badge
+      { tag: 'path', attrs: { d: 'M18.4 20.9 H21.6 V23.9 H24.6 V27.1 H21.6 V30.1 H18.4 V27.1 H15.4 V23.9 H18.4 Z', fill: 'paper', stroke: 'none' } },
+    ],
+  },
 ];
 
 export const SEED_ICONS = ICONS.filter((icon) => icon.isSeed);
