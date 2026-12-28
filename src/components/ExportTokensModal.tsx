@@ -3,6 +3,7 @@ import { Check, Copy, Download, X } from 'lucide-react';
 import {
   COLOR_TOKENS,
   FONT_FAMILIES,
+  MODERN_WEB_GUIDES,
   RADIUS_SCALE,
   SPACING_SCALE,
 } from '../data/designSystem';
@@ -10,6 +11,7 @@ import { ICONS } from '../data/icons';
 import { IMK_ICONS } from '../data/imkIcons';
 import type { IconRenderOptions } from '../types/icon';
 import {
+  buildAgentSkillMd,
   buildCssTokens,
   buildJsonTokens,
   buildTailwindThemeBlock,
@@ -17,7 +19,7 @@ import {
 import { triggerDownload } from '../utils/iconExport';
 import { buildCombinedSpriteSvg, downloadCombinedSpriteSvg } from '../utils/imkExport';
 
-type ExportTab = 'css' | 'tailwind' | 'json' | 'sprite';
+type ExportTab = 'css' | 'tailwind' | 'json' | 'sprite' | 'skill';
 
 interface ExportTokensModalProps {
   open: boolean;
@@ -96,6 +98,18 @@ export function ExportTokensModal({
         mime: 'image/svg+xml;charset=utf-8',
         code: buildCombinedSpriteSvg(ICONS, renderOptions, IMK_ICONS, renderOptions),
       },
+      skill: {
+        filename: 'SKILL.md',
+        mime: 'text/markdown;charset=utf-8',
+        code: buildAgentSkillMd(
+          COLOR_TOKENS,
+          FONT_FAMILIES,
+          RADIUS_SCALE,
+          MODERN_WEB_GUIDES,
+          ICONS.length,
+          IMK_ICONS.length,
+        ),
+      },
     }),
     [renderOptions],
   );
@@ -168,6 +182,7 @@ export function ExportTokensModal({
               { id: 'tailwind', label: 'Tailwind v4' },
               { id: 'json', label: 'JSON Tokens' },
               { id: 'sprite', label: `SVG Sprite (${TOTAL_ICONS})` },
+              { id: 'skill', label: 'SKILL.md' },
             ] as const
           ).map((tab) => {
             const active = activeTab === tab.id;
@@ -234,7 +249,12 @@ export function ExportTokensModal({
             className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#181615] px-4 py-2 text-[13px] font-semibold text-[#FAF8F5] transition-colors duration-150 hover:bg-[#302B28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            Download {activeTab === 'sprite' ? 'SVG' : activeTab.toUpperCase()}
+            Download{' '}
+            {activeTab === 'sprite'
+              ? 'SVG'
+              : activeTab === 'skill'
+                ? 'SKILL.md'
+                : activeTab.toUpperCase()}
           </button>
         </div>
       </div>

@@ -35,6 +35,9 @@ jobs:
       - name: Run unit tests
         run: npx tsx --test src/utils/designTokens.test.ts src/utils/iconExport.test.ts src/utils/imkExport.test.ts
 
+      - name: Verify generated bundle
+        run: npx tsx scripts/generate-bundle.ts --check
+
       - name: Build app
         run: npm run build
 

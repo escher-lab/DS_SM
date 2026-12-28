@@ -1,0 +1,55 @@
+/* Swiss Minimalism Design System Tokens (Modern Web Guidance compliant) */
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light-only Warm Paper Palette */
+  --canvas: #FAF8F5;
+  --panel: #F1ECE4;
+  --stone: #DED6CA;
+  --border-subtle: #E5DFD7;
+  --border-card: #DFD8CE;
+  --rule-ornament: #D8D0C5;
+  --ink: #181615;
+  --ink-secondary: #433D39;
+  --ink-muted: #5E5650;
+  --accent: #2563EB;
+  /* Gamut-safe tints: use oklab (avoid oklch with neutrals) */
+  --accent-tint-25: color-mix(in oklab, var(--accent) 25%, var(--canvas));
+  --accent-tint-18: color-mix(in oklab, var(--accent) 18%, var(--canvas));
+  --accent-tint-12: color-mix(in oklab, var(--accent) 12%, var(--canvas));
+  --accent-tint-08: color-mix(in oklab, var(--accent) 8%, var(--canvas));
+
+  /* Scrollbar Styling */
+  scrollbar-color: var(--stone) transparent;
+  scrollbar-width: thin;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px; /* 0.25rem */
+  --space-2: 8px; /* 0.5rem */
+  --space-3: 12px; /* 0.75rem */
+  --space-4: 16px; /* 1rem */
+  --space-5: 20px; /* 1.25rem */
+  --space-6: 24px; /* 1.5rem */
+  --space-7: 28px; /* 1.75rem */
+  --space-8: 32px; /* 2rem */
+  --space-10: 40px; /* 2.5rem */
+  --space-12: 48px; /* 3rem */
+  --space-16: 64px; /* 4rem */
+
+  /* Corner Radii */
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  /* Motion & Elevation */
+  --duration-routine: 150ms;
+  --ease-swiss: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-none: none;
+}

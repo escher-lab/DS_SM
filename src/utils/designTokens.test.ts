@@ -8,6 +8,7 @@ import {
   SPACING_SCALE,
 } from '../data/designSystem';
 import {
+  buildAgentSkillMd,
   buildCssTokens,
   buildJsonTokens,
   buildTailwindThemeBlock,
@@ -106,4 +107,24 @@ test('token export builders produce valid CSS, Tailwind, and JSON output', () =>
   assert.equal(parsed.fontFamily.mono.value, 'IBM Plex Mono');
   assert.equal(parsed.spacing['4'].value, '16px');
   assert.equal(parsed.radius['card-surface'].value, '12px');
+});
+
+test('buildAgentSkillMd emits valid frontmatter, bundle pointers, and system constraints', () => {
+  const md = buildAgentSkillMd(
+    COLOR_TOKENS,
+    FONT_FAMILIES,
+    RADIUS_SCALE,
+    MODERN_WEB_GUIDES,
+    24,
+    43,
+  );
+  assert.match(md, /^---\nname: swiss-minimalism-design-system\n/);
+  assert.match(md, /tokens\/design-system-tokens\.css/);
+  assert.match(md, /tokens\/tailwind-theme\.css/);
+  assert.match(md, /tokens\/design-system-tokens\.json/);
+  assert.match(md, /tokens\/icon-library-sprite\.svg/);
+  assert.match(md, /67 symbols: 24 editorial \+ 43 `imk`/);
+  assert.match(md, /#FAF8F5/);
+  assert.match(md, /#2563EB/);
+  assert.match(md, /modern-web-guidance@latest legacy-scan/);
 });

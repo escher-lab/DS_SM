@@ -235,3 +235,80 @@ export function buildJsonTokens(
     2,
   );
 }
+
+export function buildAgentSkillMd(
+  colors: ColorToken[],
+  fonts: FontFamilySpec[],
+  radii: RadiusToken[],
+  guides: ModernWebGuideItem[],
+  editorialCount: number,
+  imkCount: number,
+): string {
+  const totalIcons = editorialCount + imkCount;
+  const colorLines = colors.map(
+    (c) => `- \`${c.hex}\` (\`${c.cssVar}\`): ${c.name} — ${c.role}`,
+  );
+  const fontLines = fonts.map(
+    (f) => `- **${f.name}** (\`${f.cssVar}\`): ${f.weights.join(', ')} — ${f.role}`,
+  );
+  const radiusLine = radii.map((r) => `${r.name} \`${r.px}px\``).join(' · ');
+  const guideLines = guides.map(
+    (g) => `- **${g.title}:** Avoid \`${g.legacyPattern}\`; use \`${g.modernPattern}\`.`,
+  );
+
+  return [
+    '---',
+    'name: swiss-minimalism-design-system',
+    'description: Warm, light-only Swiss Minimalism design system (Design System (Swiss Minimalism) / escher-lab/DS_SM) with tokens, 67 44x44 duotone SVG icons, and Chrome Modern Web Guidance standards. Use when building or restyling web apps to match this system.',
+    '---',
+    '',
+    '# Design System (Swiss Minimalism)',
+    '',
+    'Strictly light-only warm-paper editorial UI system. Never add dark mode, drop shadows, static pill badges, or thick left accent borders (`border-l-4`).',
+    '',
+    '## Ready-to-Use Bundle Files',
+    '',
+    '- `tokens/design-system-tokens.css` — `:root` CSS custom properties, `color-scheme: light`, `oklab` tints, scrollbar tokens, spacing, radii, and motion.',
+    '- `tokens/tailwind-theme.css` — Tailwind v4 `@import "tailwindcss";` + `@theme` block.',
+    '- `tokens/design-system-tokens.json` — Machine-readable JSON tokens for tooling.',
+    `- \`tokens/icon-library-sprite.svg\` — Combined SVG sprite (${totalIcons} symbols: ${editorialCount} editorial + ${imkCount} \`imk\`).`,
+    '- `src/index.css` — Reference CSS rules for native `<dialog>`, `:has(:checked)`, `<details>/<summary>`, opt-in `prefers-reduced-motion`, and `forced-colors: active`.',
+    '',
+    '## Palette (60 / 30 / 10 Light-Only)',
+    '',
+    '- **60%** `#FAF8F5` paper canvas & cards · **30%** `#F1ECE4` / `#DED6CA` surfaces & `#181615` inks · **10%** `#2563EB` single accent.',
+    ...colorLines,
+    '',
+    '## Typography',
+    '',
+    ...fontLines,
+    '- Always apply `font-variant-numeric: tabular-nums` to numeric readouts, tables, ratios, and counters.',
+    '- Keep prose measure between `65ch` and `75ch`.',
+    '',
+    '## Geometry, Elevation & Layout',
+    '',
+    `- **Corner radii:** ${radiusLine}.`,
+    '- **Nested radius math:** `r_in = max(0, r_out - padding)` (e.g., `12px` card - `2px` = `10px` inset, `8px` track - `2px` = `6px` active tab).',
+    '- **Elevation:** Zero drop shadows (`box-shadow: none`). Separate layers strictly with subtle background steps and `1px` borders (`#DFD8CE`, `#E5DFD7`).',
+    '- **Spacing:** 4px base grid (`4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64px`).',
+    '',
+    `## Icons (${totalIcons} Total · 44×44 Duotone)`,
+    '',
+    '- Canvas: `viewBox="0 0 44 44"`, rounded caps/joins, `#181615` strokes (`1.3–1.35px`).',
+    '- Fills: `#FAF8F5` highlight face, `#DED6CA` warm stone shadow plate, `#2563EB` focal accent (solid or `12–25%` tints).',
+    '- Use `tokens/icon-library-sprite.svg` or source definitions in `src/data/icons.ts` (24 Editorial) and `src/data/imkIcons.ts` (43 `imk`).',
+    '',
+    '## Modern Web Guidance Standards',
+    '',
+    ...guideLines,
+    '',
+    '## Verification',
+    '',
+    'Run after building or updating any consumer UI:',
+    '',
+    '```bash',
+    'npx --yes modern-web-guidance@latest legacy-scan src index.html',
+    '```',
+    '',
+  ].join('\n');
+}
