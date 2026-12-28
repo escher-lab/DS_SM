@@ -1,6 +1,6 @@
 # Design System (Swiss Minimalism)
 
-A light-only Swiss Minimalism design system studio covering **Colors**, **Typography**, **Layout & Spacing**, **Components**, **Modern Web Guidance Standards**, **Token Exports**, and **68 hand-coded `44 × 44` duotone icons** (25 Editorial + 43 `imk`).
+A light-only Swiss Minimalism design system studio covering **Colors**, **Typography**, **Layout & Spacing**, **Components**, **Modern Web Guidance Standards**, **Token Exports**, and **75 hand-coded `44 × 44` duotone icons** (32 Editorial + 43 `imk`).
 
 ## Agentic Consumption (One-Line Prompt)
 
@@ -10,7 +10,7 @@ This repository ships a ready-to-read Agent Skill (`SKILL.md`) and pre-generated
 - `tokens/design-system-tokens.css` — `:root` custom properties, `color-scheme: light`, and `oklab` tints.
 - `tokens/tailwind-theme.css` — Tailwind v4 `@theme` block.
 - `tokens/design-system-tokens.json` — Machine-readable JSON tokens.
-- `tokens/icon-library-sprite.svg` — Combined SVG sprite (all 68 symbols).
+- `tokens/icon-library-sprite.svg` — Combined SVG sprite (all 75 symbols).
 
 In any Antigravity (or other AI-harnessed) app with read access to `escher-lab/DS_SM`:
 

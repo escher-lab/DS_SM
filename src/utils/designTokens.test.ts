@@ -115,7 +115,7 @@ test('buildAgentSkillMd emits valid frontmatter, bundle pointers, and system con
     FONT_FAMILIES,
     RADIUS_SCALE,
     MODERN_WEB_GUIDES,
-    25,
+    32,
     43,
   );
   assert.match(md, /^---\nname: swiss-minimalism-design-system\n/);
@@ -123,7 +123,7 @@ test('buildAgentSkillMd emits valid frontmatter, bundle pointers, and system con
   assert.match(md, /tokens\/tailwind-theme\.css/);
   assert.match(md, /tokens\/design-system-tokens\.json/);
   assert.match(md, /tokens\/icon-library-sprite\.svg/);
-  assert.match(md, /68 symbols: 25 editorial \+ 43 `imk`/);
+  assert.match(md, /75 symbols: 32 editorial \+ 43 `imk`/);
   assert.match(md, /#FAF8F5/);
   assert.match(md, /#2563EB/);
   assert.match(md, /modern-web-guidance@latest legacy-scan/);

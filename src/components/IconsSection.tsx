@@ -276,7 +276,7 @@ export function IconsSection({
         </div>
       )}
 
-      {/* Collection 1: Editorial 44×44 Duotone Catalog (25 icons) */}
+      {/* Collection 1: Editorial 44×44 Duotone Catalog (32 icons) */}
       {showEditorialSection && (
         <section id="catalog" className="scroll-mt-16 py-7">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -290,8 +290,8 @@ export function IconsSection({
                 </span>
               </div>
               <p className="mt-1 max-w-2xl text-[14px] text-[#433D39]">
-                25 custom inline SVG icons — including the 5 preserved seed
-                motifs and the Swiss Minimalism site mark — across 6 categories.
+                32 custom inline SVG icons — including the 5 preserved seed
+                motifs, Swiss Minimalism mark, and Golf menu set — across 7 categories.
               </p>
             </div>
 

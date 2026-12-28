@@ -4,7 +4,8 @@ export type IconCategory =
   | 'Documents & Data'
   | 'Architecture & Geometry'
   | 'Developer Tools'
-  | 'Editorial & Emblems';
+  | 'Editorial & Emblems'
+  | 'Golf & Practice';
 
 export type ImkIconCategory =
   | 'Primary Sidebar Navigation'

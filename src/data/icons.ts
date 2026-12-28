@@ -7,6 +7,7 @@ export const ICON_CATEGORIES: IconCategory[] = [
   'Architecture & Geometry',
   'Developer Tools',
   'Editorial & Emblems',
+  'Golf & Practice',
 ];
 
 export const ICONS: IconDefinition[] = [
@@ -622,6 +623,193 @@ export const ICONS: IconDefinition[] = [
       { tag: 'rect', attrs: { x: 13, y: 18.5, width: 14, height: 14, rx: 2.5, fill: 'accent', stroke: 'ink', strokeWidth: 1.2 } },
       // Paper Swiss cross centered inside the blue badge
       { tag: 'path', attrs: { d: 'M18.4 20.9 H21.6 V23.9 H24.6 V27.1 H21.6 V30.1 H18.4 V27.1 H15.4 V23.9 H18.4 Z', fill: 'paper', stroke: 'none' } },
+    ],
+  },
+
+  // =========================================================================
+  // GOLF & PRACTICE (7 custom navigation menu icons)
+  // =========================================================================
+  {
+    id: 'golf-overview',
+    name: 'Golf Overview',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'overview', 'green', 'flag', 'pin', 'course', 'home', 'menu'],
+    description: 'Putting green oval over a warm stone shadow contour with a cup ring, flagstick, and crisp blue pennant.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Offset stone fairway shadow contour
+      { tag: 'ellipse', attrs: { cx: 23.5, cy: 31.5, rx: 15.5, ry: 7.5, fill: 'stone', stroke: 'ink' } },
+      // Foreground warm paper putting green
+      { tag: 'ellipse', attrs: { cx: 21, cy: 29, rx: 15.5, ry: 7.5, fill: 'paper', stroke: 'ink' } },
+      // Subtle putting contour ring
+      { tag: 'ellipse', attrs: { cx: 19.5, cy: 29.5, rx: 8.5, ry: 3.7, fill: 'accent', fillOpacity: 0.14, stroke: 'accent', strokeWidth: 1.1 } },
+      // Cup
+      { tag: 'ellipse', attrs: { cx: 19.5, cy: 29.5, rx: 2.6, ry: 1.25, fill: 'ink', stroke: 'ink', strokeWidth: 0.8 } },
+      // Flagstick
+      { tag: 'line', attrs: { x1: 19.5, y1: 6.5, x2: 19.5, y2: 29.5, stroke: 'ink', strokeWidth: 1.5 } },
+      // Blue pennant flag
+      { tag: 'polygon', attrs: { points: '19.5,7 34.5,12 19.5,17', fill: 'accent', stroke: 'ink', strokeWidth: 1.3 } },
+    ],
+  },
+  {
+    id: 'golf-learn',
+    name: 'Golf Learn',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'learn', 'swing', 'arc', 'iron', 'club', 'lesson', 'menu'],
+    description: 'Bold blue swing plane arc rising from a paper ball and stone iron clubhead over a grounded turf line.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Ground / turf line
+      { tag: 'line', attrs: { x1: 6, y1: 35.5, x2: 38, y2: 35.5, stroke: 'ink', strokeWidth: 1.4 } },
+      // Stone tee plate / turf shadow
+      { tag: 'rect', attrs: { x: 8, y: 35.5, width: 28, height: 3, rx: 1, fill: 'stone', stroke: 'ink', strokeWidth: 1 } },
+      // Bold blue primary swing plane arc (cleanly separated from club shaft)
+      { tag: 'path', attrs: { d: 'M18.5 30.5 C19.5 18 26.5 10.5 36.5 8.5', fill: 'none', stroke: 'accent', strokeWidth: 2.1 } },
+      // Swing arc direction arrow tip
+      { tag: 'polyline', attrs: { points: '31.8,6.2 37,8.4 33.6,12.5', fill: 'none', stroke: 'accent', strokeWidth: 1.85 } },
+      // Golf club shaft & angled stone iron blade
+      { tag: 'line', attrs: { x1: 7.5, y1: 11.5, x2: 12.8, y2: 30.5, stroke: 'ink', strokeWidth: 1.55 } },
+      { tag: 'path', attrs: { d: 'M11.8 29.8 L18.2 31.4 L17.9 35.2 L12.6 35.2 Q11 35.2 11.2 33 Z', fill: 'stone', stroke: 'ink', strokeWidth: 1.25 } },
+      // Golf ball on blue impact tee marker
+      { tag: 'line', attrs: { x1: 29, y1: 31.8, x2: 29, y2: 35.5, stroke: 'accent', strokeWidth: 1.6 } },
+      { tag: 'circle', attrs: { cx: 29, cy: 27, r: 4.8, fill: 'paper', stroke: 'ink', strokeWidth: 1.4 } },
+      // Single clean subtle dimple arc highlight
+      { tag: 'circle', attrs: { cx: 27.6, cy: 25.6, r: 1.1, fill: 'stone', stroke: 'none' } },
+    ],
+  },
+  {
+    id: 'golf-drills',
+    name: 'Golf Drills',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'drills', 'target', 'practice', 'accuracy', 'bullseye', 'rep', 'menu'],
+    description: 'Concentric target bullseye over a stone backing ring with crosshair ticks and a solid blue center dot.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Offset warm stone shadow disc
+      { tag: 'circle', attrs: { cx: 23.5, cy: 23.5, r: 14.5, fill: 'stone', stroke: 'ink' } },
+      // Outer warm paper target ring
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 14.5, fill: 'paper', stroke: 'ink' } },
+      // Middle tinted blue accuracy zone
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 9.6, fill: 'accent', fillOpacity: 0.2, stroke: 'accent', strokeWidth: 1.35 } },
+      // Crisp crosshair tick marks
+      { tag: 'line', attrs: { x1: 20.5, y1: 4.5, x2: 20.5, y2: 10.5, stroke: 'ink', strokeWidth: 1.3 } },
+      { tag: 'line', attrs: { x1: 20.5, y1: 30.5, x2: 20.5, y2: 36.5, stroke: 'ink', strokeWidth: 1.3 } },
+      { tag: 'line', attrs: { x1: 4.5, y1: 20.5, x2: 10.5, y2: 20.5, stroke: 'ink', strokeWidth: 1.3 } },
+      { tag: 'line', attrs: { x1: 30.5, y1: 20.5, x2: 36.5, y2: 20.5, stroke: 'ink', strokeWidth: 1.3 } },
+      // Solid blue bullseye core
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 4.6, fill: 'accent', stroke: 'ink', strokeWidth: 1.25 } },
+      // Bright paper pinpoint center
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 1.5, fill: 'paper', stroke: 'none' } },
+    ],
+  },
+  {
+    id: 'golf-journal',
+    name: 'Golf Journal',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'journal', 'scorecard', 'log', 'notes', 'round', 'pencil', 'menu'],
+    description: 'Bound round journal with stone spine, blue bookmark ribbon tab, scorecard lines, and a clipped vertical pencil.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Offset stone backing cover
+      { tag: 'rect', attrs: { x: 9.5, y: 7.5, width: 22.5, height: 31, rx: 2.5, fill: 'stone', stroke: 'ink' } },
+      // Foreground warm paper notebook
+      { tag: 'rect', attrs: { x: 6, y: 5, width: 22.5, height: 31, rx: 2.5, fill: 'paper', stroke: 'ink' } },
+      // Stone hardcover spine
+      { tag: 'path', attrs: { d: 'M8.5 5 H11.5 V36 H8.5 A2.5 2.5 0 0 1 6 33.5 V7.5 A2.5 2.5 0 0 1 8.5 5 Z', fill: 'stone', stroke: 'ink' } },
+      // Blue bookmark ribbon emerging from top edge
+      { tag: 'polygon', attrs: { points: '19.5,5 25,5 25,15.5 22.25,13 19.5,15.5', fill: 'accent', stroke: 'ink', strokeWidth: 1.2 } },
+      // Scorecard / round entry rules
+      { tag: 'line', attrs: { x1: 15, y1: 20.5, x2: 25, y2: 20.5, stroke: 'ink', strokeWidth: 1.25 } },
+      { tag: 'line', attrs: { x1: 15, y1: 25, x2: 25, y2: 25, stroke: 'ink', strokeWidth: 1.25, strokeOpacity: 0.65 } },
+      { tag: 'line', attrs: { x1: 15, y1: 29.5, x2: 22, y2: 29.5, stroke: 'ink', strokeWidth: 1.25, strokeOpacity: 0.45 } },
+      // Vertical companion scorecard pencil
+      { tag: 'path', attrs: { d: 'M34.5 9.5 A1.8 1.8 0 0 1 38.1 9.5 V30.5 L36.3 35.5 L34.5 30.5 Z', fill: 'paper', stroke: 'ink', strokeWidth: 1.25 } },
+      { tag: 'rect', attrs: { x: 34.5, y: 12.5, width: 3.6, height: 14, fill: 'accent', fillOpacity: 0.25, stroke: 'accent', strokeWidth: 1 } },
+      { tag: 'line', attrs: { x1: 34.5, y1: 30.5, x2: 38.1, y2: 30.5, stroke: 'ink', strokeWidth: 1.1 } },
+    ],
+  },
+  {
+    id: 'golf-library',
+    name: 'Golf Library',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'library', 'book', 'guide', 'manual', 'reading', 'playbook', 'menu'],
+    description: 'Open playbook spread cradled in a stone cover with ruled reference lines, a blue diagram plate, and center ribbon.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Outer stone hardcover backing
+      { tag: 'rect', attrs: { x: 4.5, y: 10, width: 35, height: 25.5, rx: 2.5, fill: 'stone', stroke: 'ink' } },
+      // Left open paper page
+      { tag: 'path', attrs: { d: 'M22 10.5 C17.5 7.8 11.5 7.8 7 10.5 V31.5 C11.5 29 17.5 29 22 31.5 Z', fill: 'paper', stroke: 'ink' } },
+      // Right open paper page
+      { tag: 'path', attrs: { d: 'M22 10.5 C26.5 7.8 32.5 7.8 37 10.5 V31.5 C32.5 29 26.5 29 22 31.5 Z', fill: 'paper', stroke: 'ink' } },
+      // Left page reading rules
+      { tag: 'line', attrs: { x1: 10.5, y1: 14.5, x2: 18.5, y2: 14.5, stroke: 'ink', strokeWidth: 1.25 } },
+      { tag: 'line', attrs: { x1: 10.5, y1: 19, x2: 18.5, y2: 19, stroke: 'ink', strokeWidth: 1.15, strokeOpacity: 0.65 } },
+      { tag: 'line', attrs: { x1: 10.5, y1: 23.5, x2: 16.5, y2: 23.5, stroke: 'ink', strokeWidth: 1.15, strokeOpacity: 0.45 } },
+      // Right page blue feature diagram card
+      { tag: 'rect', attrs: { x: 25.2, y: 13.5, width: 8.6, height: 8, rx: 1.2, fill: 'accent', fillOpacity: 0.25, stroke: 'accent', strokeWidth: 1.2 } },
+      { tag: 'line', attrs: { x1: 25.2, y1: 24.5, x2: 33.8, y2: 24.5, stroke: 'ink', strokeWidth: 1.15, strokeOpacity: 0.65 } },
+      // Center spine blue ribbon bookmark tab
+      { tag: 'polygon', attrs: { points: '19.5,31 24.5,31 24.5,39 22,36.8 19.5,39', fill: 'accent', stroke: 'ink', strokeWidth: 1.15 } },
+    ],
+  },
+  {
+    id: 'golf-routine',
+    name: 'Golf Routine',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'routine', 'cadence', 'cycle', 'rhythm', 'schedule', 'tempo', 'menu'],
+    description: 'Repeating cadence dial over a stone backing disc with a sweeping blue cycle arc, chevron tip, and checkpoint nodes.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Offset stone shadow disc
+      { tag: 'circle', attrs: { cx: 23.5, cy: 23.5, r: 14.5, fill: 'stone', stroke: 'ink' } },
+      // Foreground warm paper cadence disc
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 14.5, fill: 'paper', stroke: 'ink' } },
+      // Sweeping blue cadence cycle arc
+      { tag: 'path', attrs: { d: 'M20.5 10 A10.5 10.5 0 1 1 12.4 27.2', fill: 'none', stroke: 'accent', strokeWidth: 1.95 } },
+      // Crisp tangent arrowhead closing the cadence loop
+      { tag: 'polyline', attrs: { points: '11.4,22.8 12.1,27.6 16.7,26.1', fill: 'none', stroke: 'accent', strokeWidth: 1.8 } },
+      // Structured tempo clock hands with breathing room
+      { tag: 'line', attrs: { x1: 20.5, y1: 20.5, x2: 20.5, y2: 14.8, stroke: 'ink', strokeWidth: 1.45 } },
+      { tag: 'line', attrs: { x1: 20.5, y1: 20.5, x2: 24.8, y2: 22.8, stroke: 'ink', strokeWidth: 1.45 } },
+      // Center accent pivot
+      { tag: 'circle', attrs: { cx: 20.5, cy: 20.5, r: 2.1, fill: 'accent', stroke: 'ink', strokeWidth: 1.15 } },
+      // Single origin checkpoint node at 12 o'clock
+      { tag: 'circle', attrs: { cx: 20.5, cy: 10, r: 1.6, fill: 'paper', stroke: 'accent', strokeWidth: 1.25 } },
+    ],
+  },
+  {
+    id: 'golf-terms',
+    name: 'Golf Terms',
+    category: 'Golf & Practice',
+    keywords: ['golf', 'terms', 'glossary', 'dictionary', 'index', 'vocabulary', 'definitions', 'menu'],
+    description: 'Tabbed glossary index card over a warm stone backing sheet with a geometric A headword badge and definition rules.',
+    originNote: 'Menu icon · Golf app',
+    baseStrokeWidth: 1.35,
+    primitives: [
+      // Offset stone backing index card with protruding dictionary tab
+      { tag: 'path', attrs: { d: 'M10.5 12 H25.5 L28 8 H36.5 A2.5 2.5 0 0 1 39 10.5 V36.5 A2.5 2.5 0 0 1 36.5 39 H10.5 A2.5 2.5 0 0 1 8 36.5 V14.5 A2.5 2.5 0 0 1 10.5 12 Z', fill: 'stone', stroke: 'ink' } },
+      // Foreground warm paper glossary card with top-left dictionary tab
+      { tag: 'path', attrs: { d: 'M4.5 9.5 A2.5 2.5 0 0 1 7 7 H16 L18.5 10.5 H32.5 A2.5 2.5 0 0 1 35 13 V33.5 A2.5 2.5 0 0 1 32.5 36 H7 A2.5 2.5 0 0 1 4.5 33.5 Z', fill: 'paper', stroke: 'ink' } },
+      // Solid blue headword index badge
+      { tag: 'rect', attrs: { x: 8.5, y: 13.5, width: 9.5, height: 9.5, rx: 1.6, fill: 'accent', stroke: 'ink', strokeWidth: 1.15 } },
+      // Pure geometric paper 'A' glyph inside badge (zero font dependency)
+      { tag: 'polyline', attrs: { points: '10.9,20.6 13.25,15.6 15.6,20.6', fill: 'none', stroke: 'paper', strokeWidth: 1.45 } },
+      { tag: 'line', attrs: { x1: 11.75, y1: 19.1, x2: 14.75, y2: 19.1, stroke: 'paper', strokeWidth: 1.3 } },
+      // Primary headword + short sub-rule beside 'A' badge
+      { tag: 'line', attrs: { x1: 21, y1: 16.5, x2: 31, y2: 16.5, stroke: 'ink', strokeWidth: 1.65 } },
+      { tag: 'line', attrs: { x1: 21, y1: 20.5, x2: 28, y2: 20.5, stroke: 'ink', strokeWidth: 1.25, strokeOpacity: 0.65 } },
+      // Subtle horizontal glossary entry divider
+      { tag: 'line', attrs: { x1: 8.5, y1: 26.25, x2: 31, y2: 26.25, stroke: 'ink', strokeWidth: 0.9, strokeOpacity: 0.25 } },
+      // Second term bullet + definition rule
+      { tag: 'rect', attrs: { x: 8.5, y: 29, width: 5.5, height: 3.5, rx: 0.8, fill: 'stone', stroke: 'ink', strokeWidth: 1 } },
+      { tag: 'line', attrs: { x1: 17, y1: 30.75, x2: 30.5, y2: 30.75, stroke: 'ink', strokeWidth: 1.3, strokeOpacity: 0.75 } },
     ],
   },
 ];

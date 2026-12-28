@@ -1,6 +1,6 @@
 ---
 name: swiss-minimalism-design-system
-description: Warm, light-only Swiss Minimalism design system (Swiss Minimalism Design System / escher-lab/DS_SM) with tokens, 68 44x44 duotone SVG icons, and Chrome Modern Web Guidance standards. Use when building or restyling web apps to match this system.
+description: Warm, light-only Swiss Minimalism design system (Swiss Minimalism Design System / escher-lab/DS_SM) with tokens, 75 44x44 duotone SVG icons, and Chrome Modern Web Guidance standards. Use when building or restyling web apps to match this system.
 ---
 
 # Design System (Swiss Minimalism)
@@ -12,7 +12,7 @@ Strictly light-only warm-paper editorial UI system. Never add dark mode, drop sh
 - `tokens/design-system-tokens.css` — `:root` CSS custom properties, `color-scheme: light`, `oklab` tints, scrollbar tokens, spacing, radii, and motion.
 - `tokens/tailwind-theme.css` — Tailwind v4 `@import "tailwindcss";` + `@theme` block.
 - `tokens/design-system-tokens.json` — Machine-readable JSON tokens for tooling.
-- `tokens/icon-library-sprite.svg` — Combined SVG sprite (68 symbols: 25 editorial + 43 `imk`).
+- `tokens/icon-library-sprite.svg` — Combined SVG sprite (75 symbols: 32 editorial + 43 `imk`).
 - `src/index.css` — Reference CSS rules for native `<dialog>`, `:has(:checked)`, `<details>/<summary>`, opt-in `prefers-reduced-motion`, and `forced-colors: active`.
 
 ## Palette (60 / 30 / 10 Light-Only)
@@ -44,7 +44,7 @@ Strictly light-only warm-paper editorial UI system. Never add dark mode, drop sh
 - **Elevation:** Zero drop shadows (`box-shadow: none`). Separate layers strictly with subtle background steps and `1px` borders (`#DFD8CE`, `#E5DFD7`).
 - **Spacing:** 4px base grid (`4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 64px`).
 
-## Icons (68 Total · 44×44 Duotone)
+## Icons (75 Total · 44×44 Duotone)
 
 - Canvas: `viewBox="0 0 44 44"`, rounded caps/joins, `#181615` strokes (`1.3–1.35px`).
 - Fills: `#FAF8F5` highlight face, `#DED6CA` warm stone shadow plate, `#2563EB` focal accent (solid or `12–25%` tints).
